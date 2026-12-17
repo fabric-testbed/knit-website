@@ -2,13 +2,11 @@ const path = require('path')
 const ReactRefreshWebpackPlugin = require('@pmmmwh/react-refresh-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const HtmlWebpackPlugin = require('html-webpack-plugin')
-const { CleanWebpackPlugin } = require('clean-webpack-plugin')
 const ESLintPlugin = require('eslint-webpack-plugin')
 
 let mode = 'development'
 let target = 'web'
 const plugins = [
-  new CleanWebpackPlugin(),
   new MiniCssExtractPlugin(),
   new HtmlWebpackPlugin({
     template: './src/index.html',
@@ -35,6 +33,7 @@ module.exports = {
 
   output: {
     path: path.resolve(__dirname, 'dist'),
+    clean: true,
     assetModuleFilename: 'images/[hash][ext][query]',
   },
 
